@@ -1,0 +1,17 @@
+# /etc/fail2ban/jail.local
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+ignoreip = 127.0.0.1/8 192.0.2.0/24      # réseau d'administration (fictif)
+destemail = admin@example.com
+action = %(action_mw)s                   # bannir et envoyer un mail
+
+[sshd]
+enabled = true
+
+[apache-auth]
+enabled = true                           # échecs d'authentification .htpasswd
+
+[apache-noscript]
+enabled = true                           # recherche de scripts inexistants (scan)

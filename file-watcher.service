@@ -1,0 +1,11 @@
+# Service systemd : /etc/systemd/system/file-watcher.service
+[Unit]
+Description=Surveillance du dossier d'upload
+After=network.target
+
+[Service]
+ExecStart=/opt/security-incident-playbooks/scripts/file_watcher.sh /var/www/site/web/uploads admin@example.com
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

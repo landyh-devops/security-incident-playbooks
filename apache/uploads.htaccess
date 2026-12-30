@@ -1,0 +1,16 @@
+# À placer dans le dossier d'upload (ex. web/uploads/.htaccess)
+# Nécessite AllowOverride AuthConfig FileInfo dans la config Apache
+
+# 1. Ne jamais exécuter de PHP dans ce dossier
+<FilesMatch "\.(php|phtml|phar|php\d)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+# 2. Protéger l'accès par mot de passe (si le dossier n'a pas besoin d'être public)
+AuthType Basic
+AuthName "Accès restreint"
+AuthUserFile /etc/apache2/.htpasswd-uploads
+Require valid-user
